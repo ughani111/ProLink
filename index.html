@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProLink | Professional Network Demo</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+      :root {
+        --bg: #eef3f8;
+        --surface: #ffffff;
+        --surface-soft: #f7f9fb;
+        --stroke: #d8e1eb;
+        --text: #182230;
+        --muted: #566173;
+        --brand: #0a66c2;
+        --brand-deep: #084c92;
+        --accent: #ffcc66;
+        --success: #1f8f4d;
+        --shadow: 0 20px 45px rgba(18, 38, 63, 0.08);
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(10, 102, 194, 0.1), transparent 28%),
+          linear-gradient(180deg, #f6f9fc 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid rgba(216, 225, 235, 0.9);
+      }
+
+      .topbar-inner,
+      .page-shell {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .brand-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), #2b88e6);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .search {
+        flex: 1;
+        min-width: 160px;
+        padding: 13px 18px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        color: var(--muted);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav strong {
+        display: block;
+        color: var(--text);
+      }
+
+      .page-shell {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr) 300px;
+        gap: 24px;
+        padding: 28px 0 40px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .profile-cover {
+        height: 96px;
+        background:
+          linear-gradient(120deg, rgba(10, 102, 194, 0.95), rgba(34, 132, 227, 0.68)),
+          linear-gradient(160deg, #d4e9ff, #edf6ff);
+      }
+
+      .profile-body {
+        padding: 0 22px 22px;
+      }
+
+      .avatar {
+        width: 88px;
+        height: 88px;
+        margin-top: -42px;
+        border: 5px solid #fff;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #1e293b, #0a66c2);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .tiny {
+        font-size: 0.88rem;
+      }
+
+      .profile-stats,
+      .side-list,
+      .job-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .stat-row,
+      .news-item,
+      .job-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .profile-actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-secondary {
+        background: #ebf4ff;
+        color: var(--brand-deep);
+      }
+
+      .composer {
+        padding: 18px;
+      }
+
+      .composer-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .composer-box {
+        flex: 1;
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        padding: 14px 18px;
+        color: var(--muted);
+        background: linear-gradient(180deg, #fff, #f9fbfd);
+      }
+
+      .composer-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .feed {
+        display: grid;
+        gap: 18px;
+      }
+
+      .post {
+        padding: 22px;
+      }
+
+      .post-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .post-meta strong,
+      .section-title {
+        display: block;
+      }
+
+      .post-copy {
+        line-height: 1.6;
+        margin: 16px 0 18px;
+      }
+
+      .post-visual {
+        border-radius: var(--radius-sm);
+        padding: 24px;
+        background:
+          linear-gradient(160deg, rgba(10, 102, 194, 0.92), rgba(58, 155, 247, 0.8)),
+          linear-gradient(135deg, #dcebff, #fff5db);
+        color: #fff;
+      }
+
+      .post-visual h3 {
+        margin: 0 0 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.17);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 0.85rem;
+      }
+
+      .engagement {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding-top: 16px;
+        margin-top: 16px;
+        border-top: 1px solid var(--stroke);
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .panel h2 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .highlight {
+        padding: 16px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, #fff6dc, #fffdf4);
+        border: 1px solid #f1dfac;
+      }
+
+      .job-item + .job-item,
+      .news-item + .news-item {
+        padding-top: 12px;
+        border-top: 1px solid var(--stroke);
+      }
+
+      .job-tag {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--success);
+        background: #ecf9f1;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      @media (max-width: 1100px) {
+        .page-shell {
+          grid-template-columns: 260px minmax(0, 1fr);
+        }
+
+        .aside-right {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar-inner {
+          flex-wrap: wrap;
+        }
+
+        .nav {
+          width: 100%;
+          justify-content: space-between;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+
+        .page-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .composer-actions,
+        .engagement {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#">
+          <span class="brand-badge">P</span>
+          <span>ProLink</span>
+        </a>
+        <div class="search">Search people, jobs, and conversations</div>
+        <nav class="nav" aria-label="Primary">
+          <a href="#"><strong>Home</strong>Feed</a>
+          <a href="#"><strong>My Network</strong>214</a>
+          <a href="#"><strong>Jobs</strong>12 new</a>
+          <a href="#"><strong>Messages</strong>3 unread</a>
+          <a href="#"><strong>Me</strong>Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <aside class="card">
+        <div class="profile-cover"></div>
+        <div class="profile-body">
+          <div class="avatar">UG</div>
+          <h1 style="margin: 14px 0 6px">Usman Ghani</h1>
+          <p class="muted" style="margin: 0">Frontend Engineer exploring product design systems</p>
+          <p class="muted tiny" style="margin: 8px 0 0">Berlin, Germany • Open to work</p>
+
+          <div class="profile-stats">
+            <div class="stat-row tiny">
+              <span class="muted">Profile viewers</span>
+              <strong>182</strong>
+            </div>
+            <div class="stat-row tiny">
+              <span class="muted">Post impressions</span>
+              <strong>1,204</strong>
+            </div>
+            <div class="stat-row tiny">
+              <span class="muted">Saved job alerts</span>
+              <strong>6</strong>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="btn btn-primary">Open to Opportunities</button>
+            <button class="btn btn-secondary">Grow Your Network</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="feed">
+        <div class="card composer">
+          <div class="composer-top">
+            <div class="avatar" style="width: 54px; height: 54px; margin: 0; border-width: 0; border-radius: 16px; font-size: 1rem">UG</div>
+            <div class="composer-box">Start a post about your work, project, or idea</div>
+          </div>
+          <div class="composer-actions">
+            <span>📷 Media</span>
+            <span>✍️ Article</span>
+            <span>📅 Event</span>
+            <span>💼 Hiring</span>
+          </div>
+        </div>
+
+        <article class="card post">
+          <div class="post-header">
+            <div class="avatar" style="width: 58px; height: 58px; margin: 0; border-width: 0; border-radius: 18px; font-size: 1.05rem">PL</div>
+            <div class="post-meta">
+              <strong>ProLink Design Weekly</strong>
+              <span class="muted tiny">Community newsletter • 2h ago</span>
+            </div>
+          </div>
+          <p class="post-copy">
+            A clean professional network page does not need much JavaScript. Strong hierarchy, clear cards,
+            and deliberate spacing do most of the work. This static demo mirrors that product pattern.
+          </p>
+          <div class="post-visual">
+            <h3>Build visibility around your work</h3>
+            <p style="margin: 0; max-width: 480px">
+              Share case studies, discover roles, and keep your network warm with a layout that feels familiar
+              to professional communities.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Design Systems</span>
+              <span class="pill">Frontend</span>
+              <span class="pill">Product Strategy</span>
+            </div>
+          </div>
+          <div class="engagement">
+            <span>842 reactions</span>
+            <span>114 comments</span>
+            <span>26 reposts</span>
+          </div>
+        </article>
+
+        <article class="card post">
+          <div class="post-header">
+            <div class="avatar" style="width: 58px; height: 58px; margin: 0; border-width: 0; border-radius: 18px; font-size: 1.05rem; background: linear-gradient(135deg, #ff9f43, #ff6b6b)">AI</div>
+            <div class="post-meta">
+              <strong>Applied Interface Lab</strong>
+              <span class="muted tiny">Product studio • 5h ago</span>
+            </div>
+          </div>
+          <p class="post-copy">
+            Hiring for a UI engineer who can turn mockups into crisp, accessible single-page experiences.
+            Bonus if you enjoy shipping small polished demos fast.
+          </p>
+          <div class="highlight">
+            <strong class="section-title">Role Snapshot</strong>
+            <span class="muted tiny">Remote-friendly • Contract to hire • HTML/CSS/JS</span>
+          </div>
+          <div class="engagement">
+            <span>184 reactions</span>
+            <span>28 comments</span>
+            <span>9 shares</span>
+          </div>
+        </article>
+      </section>
+
+      <aside class="aside-right">
+        <section class="card panel">
+          <div class="panel-header">
+            <h2>Trending in your network</h2>
+            <span class="muted tiny">Today</span>
+          </div>
+          <div class="side-list">
+            <div class="news-item">
+              <div>
+                <strong class="section-title">AI portfolios are getting reviewed like products</strong>
+                <span class="muted tiny">1,834 readers</span>
+              </div>
+            </div>
+            <div class="news-item">
+              <div>
+                <strong class="section-title">Hiring managers want public build logs</strong>
+                <span class="muted tiny">991 readers</span>
+              </div>
+            </div>
+            <div class="news-item">
+              <div>
+                <strong class="section-title">Design systems now expected in side projects</strong>
+                <span class="muted tiny">687 readers</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel" style="margin-top: 18px">
+          <div class="panel-header">
+            <h2>Jobs picked for you</h2>
+            <span class="muted tiny">Based on your profile</span>
+          </div>
+          <div class="job-list">
+            <div class="job-item">
+              <div>
+                <strong class="section-title">Frontend Engineer</strong>
+                <span class="muted tiny">Northshore Digital • Berlin</span>
+                <span class="job-tag">Actively hiring</span>
+              </div>
+            </div>
+            <div class="job-item">
+              <div>
+                <strong class="section-title">UI Platform Developer</strong>
+                <span class="muted tiny">Crafted Cloud • Remote</span>
+                <span class="job-tag">Easy apply</span>
+              </div>
+            </div>
+            <div class="job-item">
+              <div>
+                <strong class="section-title">Design Systems Contractor</strong>
+                <span class="muted tiny">Brightwater Studio • EU</span>
+                <span class="job-tag">New this week</span>
+              </div>
+            </div>
+          </div>
+          <p class="footer-note">Static demo page inspired by professional networking dashboards.</p>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
